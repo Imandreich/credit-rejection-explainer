@@ -1,1 +1,1 @@
-# credit-rejection-explainer
+# Объяснитель отказов
