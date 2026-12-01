@@ -1,7 +1,7 @@
 # Архитектура: Объяснитель отказов
 
 **Статус:** v1.0 (утверждено)  
-**Автор:** winwester (backend) · **Соавторы:** gisharks (ML), MagistrOfKunjut (промпт-инженер)  
+**Автор:** @winwester (backend) · **Соавторы:** @Gishark (ML), @THEFIRST10IQDEVELOPERQcoldCompany (promnt-engeineer)  
 **Датасет:** Home Credit Kaggle  
 **Локализация:** только русский язык  
 **Режим ответа:** синхронный  
@@ -29,6 +29,10 @@
 ---
 
 ## 2. Компоненты
+
+![Архитектура системы](img/architecture.png)
+
+*Исходник схемы: [architecture.drawio](architecture.drawio)*
 
 ```mermaid
 flowchart LR
