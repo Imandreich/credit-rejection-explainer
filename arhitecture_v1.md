@@ -30,7 +30,7 @@
 
 ## 2. Компоненты
 
-![Архитектура системы](img/architecture.png)
+![Архитектура системы](architecture.png)
 
 *Исходник схемы: [architecture.drawio](architecture.drawio)*
 
