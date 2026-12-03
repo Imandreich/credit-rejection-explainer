@@ -9,3 +9,6 @@ __pycache__/
 # Локальные базы проверок и демо
 /audit.db*
 /test_audit.db*
+/backend/audit.db*
+/backend/test_audit.db*
+.pytest_cache/
