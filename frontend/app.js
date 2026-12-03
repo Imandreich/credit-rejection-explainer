@@ -161,13 +161,13 @@ function renderResult(response) {
   const approved = decision === 'approved';
 
   resultCard.className = `result-card ${approved ? 'approved' : declined ? 'declined' : ''}`.trim();
-  document.querySelector('#resultKicker').textContent = approved ? 'ПОЛОЖИТЕЛЬНОЕ РЕШЕНИЕ' : 'РЕЗУЛЬТАТ РАЗБОРА';
+  document.querySelector('#resultKicker').textContent = approved ? 'РЕЗУЛЬТАТ РАЗБОРА' : 'РЕЗУЛЬТАТ РАЗБОРА';
   document.querySelector('#resultTitle').textContent = approved
-    ? 'Ваша заявка одобрена'
-    : declined ? 'По заявке принято отрицательное решение' : 'Не удалось получить результат';
+    ? 'Учебная модель оценила риск как пониженный'
+    : declined ? 'Учебная модель оценила риск как повышенный' : 'Не удалось получить результат';
 
   const safeDefaults = {
-    approved: 'Ваша заявка одобрена.',
+    approved: 'Учебная модель оценила риск как пониженный.',
     no_reasons: 'Сейчас мы не можем предоставить подробное объяснение. Сам результат рассмотрения заявки сохранён.',
     unavailable: 'Решение сохранено. Объяснение можно запросить повторно позже.'
   };
@@ -203,7 +203,7 @@ function renderResult(response) {
 
   const meta = document.querySelector('#resultMeta');
   meta.hidden = !response.application_id;
-  meta.textContent = response.application_id ? `Номер заявки: ${response.application_id}` : '';
+  meta.textContent = response.application_id ? `Номер разбора: ${response.application_id}` : '';
 
   const canRetry = declined && mode === 'unavailable' && explanation.retryable === true && Boolean(response.application_id);
   retryButton.hidden = !canRetry;
@@ -241,7 +241,7 @@ function renderServiceError(error) {
 }
 
 const demoResponses = {
-  approved: { decision: 'approved', explanation: { mode: 'approved', text: 'Ваша заявка одобрена.', factors: [], retryable: false } },
+  approved: { decision: 'approved', explanation: { mode: 'approved', text: 'Учебная модель оценила риск как пониженный.', factors: [], retryable: false } },
   generated: { decision: 'declined', explanation: { mode: 'generated', text: 'На решение повлияли факторы, связанные с кредитной историей и текущей долговой нагрузкой. В полной системе объяснение строится только на разрешённых факторах модели.', factors: [{ code: 'CREDIT_HISTORY', label: 'Кредитная история' }, { code: 'DEBT_RATIO', label: 'Долговая нагрузка' }], retryable: false } },
   template: { decision: 'declined', explanation: { mode: 'template', text: 'По результатам рассмотрения заявка не может быть одобрена. Дополнительная информация доступна в рамках условий сервиса.', factors: [{ code: 'DEBT_RATIO', label: 'Долговая нагрузка' }], retryable: false } },
   no_reasons: { decision: 'declined', explanation: { mode: 'no_reasons', text: '', factors: [], retryable: false } },
@@ -254,7 +254,7 @@ let activeApplicationId = '';
 async function submitApplicant(applicant) {
   clearFieldErrors();
   clearFormAlert();
-  setLoading(submitButton, true, 'Проверяем заявку');
+  setLoading(submitButton, true, 'Анализируем анкету');
   lastApplicant = applicant;
   try {
     const response = await requestJson('/applications', {
