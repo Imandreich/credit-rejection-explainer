@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 
 /data/raw/
+
+# Локальные базы проверок и демо
+/audit.db*
+/test_audit.db*
