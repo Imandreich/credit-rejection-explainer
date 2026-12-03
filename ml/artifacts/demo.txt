@@ -1,0 +1,54 @@
+Синтетическая заявка 1
+{
+  "decision": "approved",
+  "probability_default": 0.085602440493038,
+  "shap_top": [
+    {
+      "feature": "AMT_CREDIT",
+      "shap_value": 0.2630469443952335,
+      "direction": "increases_risk"
+    },
+    {
+      "feature": "DAYS_EMPLOYED",
+      "shap_value": -0.2112762749343522,
+      "direction": "decreases_risk"
+    },
+    {
+      "feature": "AMT_ANNUITY",
+      "shap_value": 0.14813195348416858,
+      "direction": "increases_risk"
+    },
+    {
+      "feature": "AMT_INCOME_TOTAL",
+      "shap_value": -0.05271471076285946,
+      "direction": "decreases_risk"
+    }
+  ]
+}
+Синтетическая заявка 2
+{
+  "decision": "declined",
+  "probability_default": 0.11400041700207657,
+  "shap_top": [
+    {
+      "feature": "DAYS_EMPLOYED",
+      "shap_value": 0.44644465791761895,
+      "direction": "increases_risk"
+    },
+    {
+      "feature": "AMT_ANNUITY",
+      "shap_value": -0.17376600827232525,
+      "direction": "decreases_risk"
+    },
+    {
+      "feature": "AMT_INCOME_TOTAL",
+      "shap_value": 0.11416614171104408,
+      "direction": "increases_risk"
+    },
+    {
+      "feature": "AMT_CREDIT",
+      "shap_value": 0.0783803975260415,
+      "direction": "increases_risk"
+    }
+  ]
+}
