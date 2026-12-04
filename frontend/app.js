@@ -5,6 +5,7 @@ const formAlert = document.querySelector('#formAlert');
 const submitButton = document.querySelector('#submitButton');
 const retryButton = document.querySelector('#retryButton');
 const resetButton = document.querySelector('#resetButton');
+const backToFormButton = document.querySelector('#backToFormButton');
 const demoControls = document.querySelector('#demoControls');
 const demoMode = new URLSearchParams(location.search).get('demo') === '1';
 const apiBase = (document.querySelector('meta[name="api-base-url"]')?.content || '').replace(/\/$/, '');
@@ -88,6 +89,22 @@ function toApplicant() {
   return Object.fromEntries(names.map((name) => [name, Number(form.elements.namedItem(name).value)]));
 }
 
+function applicantErrors(applicant) {
+  const errors = [];
+
+  if (applicant.annuity > applicant.monthly_income) {
+    errors.push({ field: 'annuity', message: 'Укажите платёж в пределах ежемесячного дохода.' });
+  }
+  if (applicant.employment_years > applicant.age) {
+    errors.push({ field: 'employment_years', message: 'Укажите стаж работы в пределах указанного возраста.' });
+  }
+  if (applicant.children > applicant.dependents) {
+    errors.push({ field: 'children', message: 'Укажите число детей в пределах общего числа членов семьи.' });
+  }
+
+  return errors;
+}
+
 function retryAfterLabel(value) {
   if (!value) return '';
   const seconds = Number(value);
@@ -163,13 +180,13 @@ function renderResult(response) {
   resultCard.className = `result-card ${approved ? 'approved' : declined ? 'declined' : ''}`.trim();
   document.querySelector('#resultKicker').textContent = approved ? 'РЕЗУЛЬТАТ РАЗБОРА' : 'РЕЗУЛЬТАТ РАЗБОРА';
   document.querySelector('#resultTitle').textContent = approved
-    ? 'Учебная модель оценила риск как пониженный'
-    : declined ? 'Учебная модель оценила риск как повышенный' : 'Не удалось получить результат';
+    ? 'Модель оценила риск как пониженный'
+    : declined ? 'Модель оценила риск как повышенный' : 'Не удалось получить результат';
 
   const safeDefaults = {
-    approved: 'Учебная модель оценила риск как пониженный.',
-    no_reasons: 'Сейчас мы не можем предоставить подробное объяснение. Сам результат рассмотрения заявки сохранён.',
-    unavailable: 'Решение сохранено. Объяснение можно запросить повторно позже.'
+    approved: 'Модель оценила риск как пониженный.',
+    no_reasons: 'Сейчас мы не можем предоставить подробное объяснение. Оценка риска сохранена.',
+    unavailable: 'Оценка риска сохранена. Объяснение можно запросить повторно позже.'
   };
   document.querySelector('#resultText').textContent = explanation.text || safeDefaults[mode] || '';
 
@@ -195,10 +212,10 @@ function renderResult(response) {
   notice.textContent = '';
   if (declined && mode === 'unavailable') {
     notice.hidden = false;
-    notice.textContent = 'Объяснение временно недоступно. Решение сохранено. Вы можете повторить запрос позже.';
+    notice.textContent = 'Объяснение временно недоступно. Оценка риска сохранена. Вы можете повторить запрос позже.';
   } else if (declined && mode === 'no_reasons') {
     notice.hidden = false;
-    notice.textContent = 'Подробности решения ограничены правилами безопасности. Это не меняет результат рассмотрения заявки.';
+    notice.textContent = 'Подробное объяснение для этой оценки недоступно.';
   }
 
   const meta = document.querySelector('#resultMeta');
@@ -209,7 +226,9 @@ function renderResult(response) {
   retryButton.hidden = !canRetry;
   retryButton.dataset.action = 'explanation';
   setLoading(retryButton, false, 'Повторить объяснение');
-  resetButton.hidden = false;
+  const explanationUnavailable = mode === 'unavailable';
+  backToFormButton.hidden = !explanationUnavailable;
+  resetButton.hidden = explanationUnavailable;
   resultCard.classList.remove('service-error');
   showDemoControls();
   resultCard.hidden = false;
@@ -234,6 +253,8 @@ function renderServiceError(error) {
   retryButton.hidden = !error.retryable;
   retryButton.dataset.action = 'application';
   setLoading(retryButton, false, 'Повторить запрос');
+  backToFormButton.hidden = false;
+  resetButton.hidden = true;
   showDemoControls();
   resultCard.hidden = false;
   formCard.hidden = true;
@@ -241,11 +262,11 @@ function renderServiceError(error) {
 }
 
 const demoResponses = {
-  approved: { decision: 'approved', explanation: { mode: 'approved', text: 'Учебная модель оценила риск как пониженный.', factors: [], retryable: false } },
-  generated: { decision: 'declined', explanation: { mode: 'generated', text: 'На решение повлияли факторы, связанные с кредитной историей и текущей долговой нагрузкой. В полной системе объяснение строится только на разрешённых факторах модели.', factors: [{ code: 'CREDIT_HISTORY', label: 'Кредитная история' }, { code: 'DEBT_RATIO', label: 'Долговая нагрузка' }], retryable: false } },
-  template: { decision: 'declined', explanation: { mode: 'template', text: 'По результатам рассмотрения заявка не может быть одобрена. Дополнительная информация доступна в рамках условий сервиса.', factors: [{ code: 'DEBT_RATIO', label: 'Долговая нагрузка' }], retryable: false } },
+  approved: { decision: 'approved', explanation: { mode: 'approved', text: 'Модель оценила риск как пониженный.', factors: [], retryable: false } },
+  generated: { decision: 'declined', explanation: { mode: 'generated', text: 'На оценку риска повлияли кредитная история и текущая долговая нагрузка.', factors: [{ code: 'CREDIT_HISTORY', label: 'Кредитная история' }, { code: 'DEBT_RATIO', label: 'Долговая нагрузка' }], retryable: false } },
+  template: { decision: 'declined', explanation: { mode: 'template', text: 'После анализа данных модель оценила риск как повышенный. Среди факторов оценки — долговая нагрузка.', factors: [{ code: 'DEBT_RATIO', label: 'Долговая нагрузка' }], retryable: false } },
   no_reasons: { decision: 'declined', explanation: { mode: 'no_reasons', text: '', factors: [], retryable: false } },
-  unavailable: { decision: 'declined', application_id: 'DEMO-1042', explanation: { mode: 'unavailable', text: null, factors: [], retryable: true } }
+  unavailable: { decision: 'declined', application_id: '1042', explanation: { mode: 'unavailable', text: null, factors: [], retryable: true } }
 };
 
 let lastApplicant = null;
@@ -268,9 +289,11 @@ async function submitApplicant(applicant) {
     renderResult(response);
   } catch (error) {
     if (error.status === 422 || error.code === 'VALIDATION_ERROR') {
+      showForm();
       showFormAlert(copy.validation);
       applyFieldErrors(error.fields);
     } else if (error.status === 429 || error.code === 'RATE_LIMITED') {
+      showForm();
       showFormAlert(error.message);
     } else {
       renderServiceError(error);
@@ -295,10 +318,19 @@ form.addEventListener('submit', (event) => {
   clearFieldErrors();
   clearFormAlert();
   if (!form.reportValidity()) return;
+
+  const applicant = toApplicant();
+  const errors = applicantErrors(applicant);
+  if (errors.length) {
+    showFormAlert(copy.validation);
+    applyFieldErrors(errors);
+    return;
+  }
+
   const consent = document.querySelector('#consent');
   if (!consent.checked) {
     consent.setAttribute('aria-invalid', 'true');
-    showFormAlert('Подтвердите, что понимаете условия демонстрационной версии.');
+    showFormAlert('Подтвердите, что результат отражает оценку модели по данным анкеты.');
     consent.focus();
     return;
   }
@@ -308,17 +340,17 @@ form.addEventListener('submit', (event) => {
       renderServiceError(new ApiError(copy.scoring, { status: 503, retryable: true }));
       return;
     }
-    activeApplicationId = demoResponses[scenario].application_id || 'DEMO-1042';
+    activeApplicationId = demoResponses[scenario].application_id || '1042';
     renderResult({ ...demoResponses[scenario], application_id: activeApplicationId });
     return;
   }
-  submitApplicant(toApplicant());
+  submitApplicant(applicant);
 });
 
 retryButton.addEventListener('click', async () => {
   if (demoMode) {
     const scenario = document.querySelector('#demoScenario').value;
-    if (scenario === 'unavailable') {
+    if (scenario === 'unavailable' || scenario === 'error') {
       document.querySelector('#demoScenario').value = 'generated';
       renderResult(demoResponses.generated);
     }
@@ -326,11 +358,20 @@ retryButton.addEventListener('click', async () => {
   }
 
   if (retryButton.dataset.action === 'application') {
-    if (lastApplicant) await submitApplicant(lastApplicant);
+    if (!lastApplicant) return;
+    backToFormButton.disabled = true;
+    setLoading(retryButton, true);
+    try {
+      await submitApplicant(lastApplicant);
+    } finally {
+      backToFormButton.disabled = false;
+      setLoading(retryButton, false);
+    }
     return;
   }
   if (!activeApplicationId) return;
 
+  backToFormButton.disabled = true;
   setLoading(retryButton, true, 'Запрашиваем объяснение');
   const notice = document.querySelector('#resultNotice');
   notice.hidden = true;
@@ -344,21 +385,30 @@ retryButton.addEventListener('click', async () => {
     });
   } catch {
     notice.hidden = false;
-    notice.textContent = 'Не удалось получить объяснение. Решение сохранено. Попробуйте ещё раз позже.';
+    notice.textContent = 'Не удалось получить объяснение. Оценка риска сохранена. Попробуйте ещё раз позже.';
     setLoading(retryButton, false, 'Повторить объяснение');
+  } finally {
+    backToFormButton.disabled = false;
   }
 });
 
-resetButton.addEventListener('click', () => {
+function showForm() {
+  if (!formCard.hidden) return;
   resultCard.hidden = true;
   formCard.hidden = false;
+  document.querySelector('#application').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelector('#income').focus({ preventScroll: true });
+}
+
+backToFormButton.addEventListener('click', showForm);
+
+resetButton.addEventListener('click', () => {
   form.reset();
   activeApplicationId = '';
   lastApplicant = null;
   clearFieldErrors();
   clearFormAlert();
-  document.querySelector('#application').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  document.querySelector('#income').focus({ preventScroll: true });
+  showForm();
 });
 
 document.querySelector('#demoScenario').addEventListener('change', (event) => {
@@ -367,12 +417,12 @@ document.querySelector('#demoScenario').addEventListener('change', (event) => {
   if (scenario === 'error') {
     renderServiceError(new ApiError(copy.scoring, { status: 503, retryable: true }));
   } else {
-    activeApplicationId = demoResponses[scenario].application_id || 'DEMO-1042';
+    activeApplicationId = demoResponses[scenario].application_id || '1042';
     renderResult({ ...demoResponses[scenario], application_id: activeApplicationId });
   }
 });
 
 if (demoMode) {
-  document.querySelector('#environmentLabel').textContent = 'ПРЕДПРОСМОТР';
+  document.querySelector('#previewLabel').hidden = false;
   demoControls.hidden = false;
 }
