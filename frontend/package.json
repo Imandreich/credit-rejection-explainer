@@ -1,0 +1,11 @@
+{
+  "name": "yasno-refusal-explainer-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check app.js && node --check server.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

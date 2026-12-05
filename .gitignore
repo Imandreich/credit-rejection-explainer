@@ -5,3 +5,15 @@ __pycache__/
 *.pyc
 
 /data/raw/
+
+# ML: датасет и служебные файлы
+application_train.csv
+catboost_info/
+
+# Локальные базы проверок и демо
+/audit.db*
+/test_audit.db*
+/test_audit.db*
+/backend/audit.db*
+/backend/test_audit.db*
+.pytest_cache/

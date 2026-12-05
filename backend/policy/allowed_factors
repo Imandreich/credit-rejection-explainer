@@ -1,0 +1,23 @@
+forbidden_for_scoring:
+  - DAYS_BIRTH
+  - CNT_FAM_MEMBERS
+  - CNT_CHILDREN
+  - CODE_GENDER
+forbidden_for_explanation:
+  - DAYS_BIRTH
+  - CNT_FAM_MEMBERS
+  - CNT_CHILDREN
+  - CODE_GENDER
+allowed:
+  - feature: AMT_ANNUITY
+    code: DEBT_RATIO
+    label: "Платёж по кредиту"
+    formulation: "Размер платежа по кредиту внёс вклад в повышение оценки риска модели"
+  - feature: AMT_CREDIT
+    code: CREDIT_AMOUNT
+    label: "Параметры кредита"
+    formulation: "Запрашиваемая сумма кредита внесла вклад в повышение оценки риска модели"
+  - feature: AMT_INCOME_TOTAL
+    code: INCOME_STABILITY
+    label: "Доход"
+    formulation: "Заявленный доход внёс вклад в повышение оценки риска модели"

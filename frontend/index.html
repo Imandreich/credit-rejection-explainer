@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b24">
+  <meta name="description" content="Понятное и безопасное объяснение решения по кредитной заявке.">
+  <meta name="api-base-url" content="">
+  <title>Объяснитель отказов | Понятный разбор решения</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="Объяснитель отказов: на главную">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>ясно<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="secure-dot" aria-hidden="true"></span>
+        <span>Объяснитель отказов</span>
+        <span class="preview-label" id="previewLabel" hidden>Предпросмотр</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Решение принято.<br><em>Разберём почему.</em></h1>
+        <p>Учебный прототип. Вводите только вымышленные данные. Результат — оценка демонстрационной модели, а не решение банка и не установление причин реального отказа.</p>
+        <a class="hero-link" href="#application">Перейти к анкете <span aria-hidden="true">↓</span></a>
+      </div>
+      <section class="process" aria-labelledby="process-title">
+        <h2 id="process-title">Как работает разбор</h2>
+        <ol class="process-steps">
+          <li><div><h3>Анкета</h3><p>Вы вводите данные отклонённой заявки.</p></div></li>
+          <li><div><h3>Анализ факторов</h3><p>Модель оценивает риск, а сервис отбирает факторы, которые можно показать.</p></div></li>
+          <li><div><h3>Объяснение</h3><p>Сервис сверяет текст с отобранными факторами и показывает результат.</p></div></li>
+        </ol>
+      </section>
+    </section>
+
+    <section class="workspace" id="application">
+      <div class="main-column">
+        <div class="section-intro">
+          <h2>Расскажите о заявке</h2>
+        </div>
+
+        <section class="form-card" id="formCard" aria-labelledby="form-title">
+          <div class="form-card-head">
+            <div class="form-heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3.75h7.5L19 8.3v11.95H7a2 2 0 0 1-2-2V5.75a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4v5h5M8.5 13h7M8.5 16.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <div><h3 id="form-title">Анкета заявителя</h3><p>Поля со звёздочкой обязательны для заполнения</p></div>
+          </div>
+
+          <form id="applicationForm" novalidate>
+            <div class="form-alert" id="formAlert" role="alert" hidden></div>
+            <fieldset class="field-group">
+              <legend><span class="group-number">01</span><span>Доходы и кредит</span></legend>
+              <div class="field-grid">
+                <div class="field"><label for="income">Ежемесячный доход, ₽ <span>*</span></label><div class="input-wrap"><input id="income" name="monthly_income" type="number" min="1" step="1" inputmode="numeric" placeholder="85 000" required><span class="input-suffix">₽ / месяц</span></div><small class="field-error" data-error-for="monthly_income"></small></div>
+                <div class="field"><label for="credit">Сумма из отклонённой заявки, ₽ <span>*</span></label><div class="input-wrap"><input id="credit" name="credit_amount" type="number" min="1" step="1" inputmode="numeric" placeholder="500 000" required><span class="input-suffix">₽</span></div><small class="field-error" data-error-for="credit_amount"></small></div>
+                <div class="field"><label for="annuity">Платёж в месяц, ₽ <span>*</span></label><div class="input-wrap"><input id="annuity" name="annuity" type="number" aria-describedby="error-annuity" min="1" step="1" inputmode="numeric" placeholder="25 000" required><span class="input-suffix">₽ / месяц</span></div><small class="field-error" id="error-annuity" data-error-for="annuity"></small></div>
+                <div class="field"><label for="employment">Стаж работы, лет <span>*</span></label><div class="input-wrap"><input id="employment" name="employment_years" type="number" aria-describedby="error-employment_years" min="0" max="60" step="0.5" inputmode="decimal" placeholder="Например, 5" required><span class="input-suffix">лет</span></div><small class="field-error" id="error-employment_years" data-error-for="employment_years"></small></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend><span class="group-number">02</span><span>Дополнительные поля (не используются моделью)</span></legend>
+              <div class="field-grid">
+                <div class="field"><label for="age">Возраст, лет <span>*</span></label><div class="input-wrap"><input id="age" name="age" type="number" min="18" max="100" step="1" inputmode="numeric" placeholder="От 18 лет" required><span class="input-suffix">лет</span></div><small class="field-error" data-error-for="age"></small></div>
+                <div class="field"><label for="dependents">Членов семьи <span>*</span></label><div class="input-wrap"><input id="dependents" name="dependents" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="Например, 2" required><span class="input-suffix">чел.</span></div><small class="field-error" data-error-for="dependents"></small></div>
+                <div class="field"><label for="children">Детей <span>*</span></label><div class="input-wrap"><input id="children" name="children" type="number" aria-describedby="error-children" min="0" max="20" step="1" inputmode="numeric" placeholder="Например, 1" required><span class="input-suffix">чел.</span></div><small class="field-error" id="error-children" data-error-for="children"></small></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend><span class="group-number">03</span><span>Показатели модели</span></legend>
+              <p class="group-description">Условные демонстрационные значения EXT_SOURCE_1–3 по шкале от 0 до 1; это не подтверждённые оценки банка.</p>
+              <div class="field-grid">
+                <div class="field"><label for="creditScore">Внешний показатель 1 <span>*</span></label><div class="input-wrap"><input id="creditScore" name="credit_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="credit_score"></small></div>
+                <div class="field"><label for="incomeScore">Внешний показатель 2 <span>*</span></label><div class="input-wrap"><input id="incomeScore" name="income_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="income_score"></small></div>
+                <div class="field"><label for="clientScore">Внешний показатель 3 <span>*</span></label><div class="input-wrap"><input id="clientScore" name="client_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="client_score"></small></div>
+              </div>
+            </fieldset>
+
+            <div class="consent-row"><input id="consent" type="checkbox"><label for="consent">Я использую только вымышленные данные; результат не является решением банка.</label></div>
+            <button class="submit-button" id="submitButton" type="submit"><span class="button-label">Получить объяснение</span><span class="button-icon" aria-hidden="true">↗</span><span class="button-spinner" aria-hidden="true"></span></button>
+          </form>
+        </section>
+
+        <section class="result-card" id="resultCard" aria-live="polite" hidden>
+          <div class="result-mark" id="resultMark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="result-kicker" id="resultKicker">РЕЗУЛЬТАТ РАЗБОРА</span>
+          <h2 id="resultTitle">Оценка модели</h2>
+          <p class="result-copy" id="resultText"></p>
+          <div class="factor-block" id="factorBlock" hidden><span class="factor-label">НА ЧТО ОБРАТИТЬ ВНИМАНИЕ</span><div class="factor-list" id="factorList"></div></div>
+          <div class="result-notice" id="resultNotice" hidden></div>
+          <div class="result-meta" id="resultMeta" hidden></div>
+          <div class="result-actions"><button class="submit-button retry-button" id="retryButton" type="button" hidden><span class="button-label">Повторить объяснение</span><span class="button-icon" aria-hidden="true">↻</span><span class="button-spinner" aria-hidden="true"></span></button><button class="reset-button" id="backToFormButton" type="button" hidden>Вернуться к анкете</button><button class="reset-button" id="resetButton" type="button">Заполнить новую анкету <span aria-hidden="true">↗</span></button></div>
+          <div class="preview-controls" id="demoControls" hidden><label for="demoScenario">Сценарий предпросмотра</label><select id="demoScenario"><option value="generated">Повышенный риск с объяснением</option><option value="approved">Пониженный риск</option><option value="template">Шаблонное объяснение</option><option value="no_reasons">Нет разрешённых причин</option><option value="unavailable">Объяснение временно недоступно</option><option value="error">Ошибка скоринговой модели</option></select><p>В этом режиме данные остаются в браузере.</p></div>
+        </section>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer"><a class="footer-brand" href="index.html">ясно<span>.</span></a><a href="#page-title">Наверх ↑</a></footer>
+</body>
+</html>
