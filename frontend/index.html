@@ -29,7 +29,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <h1 id="page-title">Решение принято.<br><em>Разберём почему.</em></h1>
-        <p>Укажите данные отклонённой заявки и узнайте, какие факторы повлияли на оценку риска по модели. Причину решения можно уточнить в банке.</p>
+        <p>Учебный прототип. Вводите только вымышленные данные. Результат — оценка демонстрационной модели, а не решение банка и не установление причин реального отказа.</p>
         <a class="hero-link" href="#application">Перейти к анкете <span aria-hidden="true">↓</span></a>
       </div>
       <section class="process" aria-labelledby="process-title">
@@ -67,7 +67,7 @@
             </fieldset>
 
             <fieldset class="field-group">
-              <legend><span class="group-number">02</span><span>О вас</span></legend>
+              <legend><span class="group-number">02</span><span>Дополнительные поля (не используются моделью)</span></legend>
               <div class="field-grid">
                 <div class="field"><label for="age">Возраст, лет <span>*</span></label><div class="input-wrap"><input id="age" name="age" type="number" min="18" max="100" step="1" inputmode="numeric" placeholder="От 18 лет" required><span class="input-suffix">лет</span></div><small class="field-error" data-error-for="age"></small></div>
                 <div class="field"><label for="dependents">Членов семьи <span>*</span></label><div class="input-wrap"><input id="dependents" name="dependents" type="number" min="1" max="20" step="1" inputmode="numeric" placeholder="Например, 2" required><span class="input-suffix">чел.</span></div><small class="field-error" data-error-for="dependents"></small></div>
@@ -77,15 +77,15 @@
 
             <fieldset class="field-group">
               <legend><span class="group-number">03</span><span>Показатели модели</span></legend>
-              <p class="group-description">Для расчёта используются показатели по шкале от 0 до 1.</p>
+              <p class="group-description">Условные демонстрационные значения EXT_SOURCE_1–3 по шкале от 0 до 1; это не подтверждённые оценки банка.</p>
               <div class="field-grid">
-                <div class="field"><label for="creditScore">Показатель кредитной истории <span>*</span></label><div class="input-wrap"><input id="creditScore" name="credit_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="credit_score"></small></div>
-                <div class="field"><label for="incomeScore">Показатель дохода <span>*</span></label><div class="input-wrap"><input id="incomeScore" name="income_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="income_score"></small></div>
-                <div class="field"><label for="clientScore">Дополнительный показатель <span>*</span></label><div class="input-wrap"><input id="clientScore" name="client_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="client_score"></small></div>
+                <div class="field"><label for="creditScore">Внешний показатель 1 <span>*</span></label><div class="input-wrap"><input id="creditScore" name="credit_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="credit_score"></small></div>
+                <div class="field"><label for="incomeScore">Внешний показатель 2 <span>*</span></label><div class="input-wrap"><input id="incomeScore" name="income_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="income_score"></small></div>
+                <div class="field"><label for="clientScore">Внешний показатель 3 <span>*</span></label><div class="input-wrap"><input id="clientScore" name="client_score" type="number" min="0" max="1" step="0.01" inputmode="decimal" placeholder="От 0,00 до 1,00" required><span class="input-suffix">От 0 до 1</span></div><small class="field-error" data-error-for="client_score"></small></div>
               </div>
             </fieldset>
 
-            <div class="consent-row"><input id="consent" type="checkbox"><label for="consent">Я понимаю, что результат отражает оценку модели по данным анкеты.</label></div>
+            <div class="consent-row"><input id="consent" type="checkbox"><label for="consent">Я использую только вымышленные данные; результат не является решением банка.</label></div>
             <button class="submit-button" id="submitButton" type="submit"><span class="button-label">Получить объяснение</span><span class="button-icon" aria-hidden="true">↗</span><span class="button-spinner" aria-hidden="true"></span></button>
           </form>
         </section>

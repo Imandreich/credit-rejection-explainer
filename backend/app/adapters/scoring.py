@@ -34,10 +34,14 @@ class MockScorer:
         return ScoringResult("declined" if declined else "approved", 0.72 if declined else 0.18, sorted([factor, second], key=lambda x: abs(x.shap_value), reverse=True)[:5])
 
 class ModelScorer:
-    """Adapter contract for the team's real ML module. Configure module path when it is delivered."""
+    """Adapter for the local trained research model (synthetic demos only)."""
     def score(self, applicant: dict) -> ScoringResult:
         try:
-            from ml.model import score  # expected team integration contract
+            from ml.model import score
+            from ml.features import FEATURES
+            from app.services.policy import FORBIDDEN_FOR_SCORING
+            if set(FEATURES) & FORBIDDEN_FOR_SCORING:
+                raise ScoringUnavailable("Model contains excluded features")
             result = score(applicant)
             factors = [ShapFactor(x.feature, float(x.shap_value), x.direction) for x in result.shap_top]
             return ScoringResult(result.decision, float(result.probability_default), factors[:5])
@@ -46,5 +50,8 @@ class ModelScorer:
 
 def get_scorer():
     if settings.scorer_mode.lower() == "mock": return MockScorer()
-    if settings.scorer_mode.lower() == "real": return ModelScorer()
+    if settings.scorer_mode.lower() == "real":
+        if settings.app_env.lower() not in ("development", "test"):
+            raise ScoringUnavailable("Research model is for local demonstration only")
+        return ModelScorer()
     raise ValueError("SCORER_MODE must be mock or real")

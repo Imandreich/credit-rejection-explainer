@@ -32,8 +32,19 @@ async def internal_handler(request: Request, exc: Exception):
 
 @app.get("/api/v1/health")
 def health():
-    try: scorer=get_scorer(); model_loaded=True; model_mode=settings.scorer_mode
-    except Exception: model_loaded=False; model_mode="error"
+    model_mode=settings.scorer_mode
+    try:
+        get_scorer()
+        if model_mode.lower() == "real":
+            from ml.model import load_model
+            from ml.features import FEATURES
+            from app.services.policy import FORBIDDEN_FOR_SCORING
+            if set(FEATURES) & FORBIDDEN_FOR_SCORING:
+                raise ValueError("Model contains excluded features")
+            load_model()
+        model_loaded=True
+    except Exception:
+        model_loaded=False
     try: get_explainer(); llm="unknown" if settings.gigachat_mode=="real" else "ok"
     except Exception: llm="down"
     return {"status":"ok","model_loaded":model_loaded,"model_mode":model_mode,"gigachat":llm}
