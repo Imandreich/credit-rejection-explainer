@@ -29,13 +29,13 @@ class Pipeline:
             record.decision=result.decision; record.probability_default=result.probability_default
             record.shap_top_json=json_dump([x.__dict__ for x in result.shap_top])
             if result.decision=="approved":
-                record.explanation_mode="approved"; record.explanation_text="Ваша заявка одобрена"
+                record.explanation_mode="approved"; record.explanation_text="Демонстрационная модель оценила риск как пониженный. Это не решение банка."
                 record.latency_ms=int((time.perf_counter()-started)*1000); db.commit()
-                return app_id,"approved",{"mode":"approved","text":"Ваша заявка одобрена","factors":[],"retryable":False}
+                return app_id,"approved",{"mode":"approved","text":"Демонстрационная модель оценила риск как пониженный. Это не решение банка.","factors":[],"retryable":False}
             factors=[] if debug_scenario == "no_reasons" else select_allowed(result.shap_top)
             record.allowed_factors_json=json_dump([x.__dict__ for x in factors])
             if not factors:
-                record.explanation_mode="no_reasons"; record.explanation_text="По заявке принято отрицательное решение. Дополнительная информация недоступна."
+                record.explanation_mode="no_reasons"; record.explanation_text="Демонстрационная модель оценила риск как повышенный. Разрешённые факторы для пояснения недоступны."
                 record.latency_ms=int((time.perf_counter()-started)*1000); db.commit()
                 return app_id,"declined",{"mode":"no_reasons","text":record.explanation_text,"factors":[],"retryable":False}
             explainer=get_explainer(); deadline=time.monotonic()+settings.llm_stage_deadline_sec

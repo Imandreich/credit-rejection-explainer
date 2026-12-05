@@ -1,15 +1,29 @@
 {
+  "features": [
+    "AMT_INCOME_TOTAL",
+    "AMT_CREDIT",
+    "AMT_ANNUITY",
+    "DAYS_EMPLOYED",
+    "EXT_SOURCE_1",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_3"
+  ],
+  "seed": 42,
+  "demo_threshold": 0.1,
   "rows": 307511,
   "positive": 24825,
   "prevalence": 0.08072881945686496,
   "test_rows": 61503,
-  "roc_auc": 0.6344680566149186,
-  "average_precision": 0.13650499336464988,
-  "brier": 0.0727587832865256,
+  "roc_auc": 0.7398710514440876,
+  "average_precision": 0.22381537625274595,
+  "brier": 0.06878866471403342,
   "missing": {
     "AMT_INCOME_TOTAL": 0,
     "AMT_CREDIT": 0,
     "AMT_ANNUITY": 12,
-    "DAYS_EMPLOYED": 55374
+    "DAYS_EMPLOYED": 55374,
+    "EXT_SOURCE_1": 173378,
+    "EXT_SOURCE_2": 660,
+    "EXT_SOURCE_3": 60965
   }
 }

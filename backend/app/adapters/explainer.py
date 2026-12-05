@@ -7,7 +7,7 @@ from app.services.policy import AllowedFactor
 class MockExplainer:
     async def explain(self, factors: list[AllowedFactor]) -> str:
         if not factors: raise LLMUnavailable("No allowed factors")
-        return "По результатам рассмотрения заявки на решение повлияли следующие обстоятельства: " + "; ".join(x.formulation[0].lower()+x.formulation[1:] for x in factors) + "."
+        return "Факторы, повысившие оценку риска модели: " + "; ".join(x.formulation[0].lower()+x.formulation[1:] for x in factors) + "."
 
 class GigaChatExplainer:
     """GigaChat REST adapter. Only approved formulations are placed in the prompt."""
@@ -29,7 +29,7 @@ class GigaChatExplainer:
         if not factors: raise LLMUnavailable("No allowed factors")
         # Deliberately pass no applicant fields, model scores, SHAP values, probabilities or thresholds.
         safe=[{"label":x.label,"formulation":x.formulation} for x in factors]
-        system=("Ты пишешь краткое объяснение решения по заявке на русском языке. "
+        system=("Ты пишешь краткое объяснение оценки риска учебной модели на вымышленных данных. Не представляй результат как решение банка. "
                 "Используй только переданные формулировки. Не добавляй новые причины, числа, советы по обходу оценки, "
                 "не раскрывай модель. Не утверждай факты, которых нет в списке. 2-3 предложения.")
         payload={"model":settings.gigachat_model,"messages":[

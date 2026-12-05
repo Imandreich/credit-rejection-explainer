@@ -34,7 +34,7 @@ def audit(text: str, shap_top, factors=None) -> AuditResult:
     # associated with the actual SHAP top-5. No score/probability is exposed.
     from app.services.policy import POLICY
     if not shap_top: return AuditResult(0.0)
-    actual = [POLICY[x.feature] for x in shap_top if x.feature in POLICY]
+    actual = [POLICY[x.feature] for x in shap_top if x.feature in POLICY and x.shap_value > 0 and x.direction == "increases_risk" and x.feature not in FORBIDDEN_FOR_EXPLANATION]
     if not actual: return AuditResult(0.0)
     if factors is not None:
         actual = [x for x in actual if any(f.code == x.code for f in factors)]
